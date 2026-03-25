@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="SocialFish">
+    <meta name="author" content="UndeadSec">
+    <title>SocialFish - Advanced Tools</title>
+
+    <link href="/css/font-face.css" rel="stylesheet" media="all">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.1/css/all.css" crossorigin="anonymous">
+    <link href="/vendor/mdi-font/css/material-design-iconic-font.min.css" rel="stylesheet" media="all">
+    <link href="/vendor/bootstrap-4.1/bootstrap.min.css" rel="stylesheet" media="all">
+    <link href="/css/theme.css" rel="stylesheet" media="all">
+    
+    <style>
+        .tool-card {
+            background: #1A2226;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+        }
+        .tool-card h3 {
+            color: #0DB8DE;
+            margin-bottom: 15px;
+        }
+        .tool-card p {
+            color: #888;
+        }
+        .form-control {
+            background-color: #1A2226;
+            border: 1px solid #333;
+            color: #fff;
+        }
+        .form-control:focus {
+            background-color: #222D32;
+            border-color: #0DB8DE;
+            color: #fff;
+        }
+        label {
+            color: #aaa;
+        }
+        .btn-primary { background-color: #0DB8DE; border-color: #0DB8DE; }
+        .btn-success { background-color: #28a745; border-color: #28a745; }
+        .btn-info { background-color: #17a2b8; border-color: #17a2b8; }
+        .url-output {
+            background: #0a0a0a;
+            padding: 10px;
+            border-left: 3px solid #0DB8DE;
+            font-family: monospace;
+            font-size: 12px;
+            color: #0f0;
+            margin: 8px 0;
+            word-break: break-all;
+        }
+        .back-btn {
+            margin-bottom: 20px;
+        }
+        .flash-success { background: #28a745; color: #fff; padding: 10px; border-radius: 5px; margin-bottom: 20px; }
+        .flash-error { background: #dc3545; color: #fff; padding: 10px; border-radius: 5px; margin-bottom: 20px; }
+    </style>
+</head>
+
+<body class="animsition" style="background: #222D32;">
+    <div class="page-wrapper">
+        <div class="page-content--bgf7" style="background: #222D32; min-height: 100vh;">
+            <div class="container" style="padding-top: 30px;">
+                
+                <!-- Back Button -->
+                <div class="back-btn">
+                    <a href="/creds" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+                </div>
+                
+                <!-- Page Title -->
+                <h1 style="color: #0DB8DE; margin-bottom: 30px;"><i class="fas fa-tools"></i> Advanced Phishing Tools</h1>
+                
+                <!-- Flash Messages -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="flash-{{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+                
+                <!-- Advanced Email Spoofing Tool -->
+                <div class="tool-card">
+                    <h3><i class="fas fa-envelope"></i> Advanced Email Spoofing</h3>
+                    <p>Multi-method delivery with SPF bypass attempts. Tries Direct MX first, falls back to Gmail.</p>
+                    
+                    <form action="/admin/send-spoof-email" method="POST">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label>Email Template</label>
+                                    <select name="template" class="form-control">
+                                        <option value="chase">Chase Bank</option>
+                                        <option value="microsoft">Microsoft/Office 365</option>
+                                        <option value="paypal">PayPal</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label>Target Email</label>
+                                    <input type="email" name="target_email" class="form-control" placeholder="victim@example.com" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label>Target Name (optional)</label>
+                                    <input type="text" name="target_name" class="form-control" placeholder="John Doe">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label>Phishing URL</label>
+                                    <input type="url" name="phishing_url" class="form-control" value="http://localhost:5000/" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label>Delivery Method</label>
+                                    <select name="method" class="form-control">
+                                        <option value="smtp" selected>SMTP Only (Recommended)</option>
+                                        <option value="auto">Auto (Try Direct MX → SMTP)</option>
+                                        <option value="direct_mx">Direct MX Only (Full Spoof)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label>Spoofing Strategy</label>
+                                    <select name="spoof_strategy" class="form-control" onchange="updateFromEmail(this.value)">
+                                        <option value="display_only">Display Name Only (Safest)</option>
+                                        <option value="lookalike">Lookalike Domain (Recommended)</option>
+                                        <option value="exact">Exact Domain (Often Blocked)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="background: #1a1a1a; padding: 15px; border-radius: 5px; margin: 15px 0;">
+                            <h4 style="color: #ffc107; margin: 0 0 10px;"><i class="fas fa-server"></i> SMTP Configuration</h4>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label>SMTP Provider</label>
+                                        <select name="smtp_provider" class="form-control" onchange="toggleSmtpFields(this.value)">
+                                            <option value="namecheap">Namecheap Private Email</option>
+                                            <option value="gmail">Gmail</option>
+                                            <option value="brevo">Brevo (Sendinblue)</option>
+                                            <option value="smtp2go">SMTP2GO</option>
+                                            <option value="sendgrid">SendGrid</option>
+                                            <option value="custom">Custom SMTP</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-3" id="smtp_host_div">
+                                    <div class="form-group">
+                                        <label>SMTP Host</label>
+                                        <input type="text" name="smtp_host" id="smtp_host" class="form-control" value="mail.privateemail.com">
+                                    </div>
+                                </div>
+                                <div class="col-md-2" id="smtp_port_div">
+                                    <div class="form-group">
+                                        <label>Port</label>
+                                        <input type="number" name="smtp_port" id="smtp_port" class="form-control" value="465">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>SMTP Username/Email</label>
+                                        <input type="text" name="smtp_user" class="form-control" placeholder="your@email.com">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>SMTP Password/API Key</label>
+                                        <input type="password" name="smtp_password" class="form-control" placeholder="Password or API Key">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>From Email (for spoofing)</label>
+                                        <input type="email" name="from_email" class="form-control" placeholder="alerts@chase.com">
+                                        <small style="color:#666;">Only works with permissive SMTP servers</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>From Name</label>
+                                        <input type="text" name="from_name" class="form-control" placeholder="Chase Security">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Lookalike Domain Suggestions -->
+                            <div id="lookalike_suggestions" style="display:none; background:#0a0a0a; padding:10px; border-radius:5px; margin-top:10px;">
+                                <label style="color:#ffc107;"><i class="fas fa-lightbulb"></i> Suggested Lookalike Domains (click to use):</label>
+                                <div id="lookalike_list" style="display:flex; flex-wrap:wrap; gap:5px; margin-top:8px;"></div>
+                            </div>
+                        </div>
+                        
+                        <script>
+                        var lookalikeDomainsDB = {
+                            'chase': ['chase-secure.com', 'chase-alerts.com', 'chasebank-security.com', 'secure-chase.com', 'chase-verify.com', 'chaseonline-alert.com'],
+                            'microsoft': ['microsoft-security.com', 'microsoftonline-alert.com', 'ms-account-verify.com', 'microsoft-notice.com', 'outlook-security.com'],
+                            'paypal': ['paypal-security.com', 'paypal-alert.com', 'paypal-notice.com', 'secure-paypal.com', 'paypal-verify.com']
+                        };
+                        
+                        var defaultFromEmails = {
+                            'chase': 'alerts@chase.com',
+                            'microsoft': 'security@microsoft.com',
+                            'paypal': 'service@paypal.com'
+                        };
+                        
+                        function updateFromEmail(strategy) {
+                            var template = document.querySelector('select[name="template"]').value;
+                            var fromEmailInput = document.querySelector('input[name="from_email"]');
+                            var suggestionsDiv = document.getElementById('lookalike_suggestions');
+                            var suggestionsList = document.getElementById('lookalike_list');
+                            
+                            if (strategy === 'lookalike') {
+                                suggestionsDiv.style.display = 'block';
+                                suggestionsList.innerHTML = '';
+                                var domains = lookalikeDomainsDB[template] || [];
+                                domains.forEach(function(domain) {
+                                    var btn = document.createElement('button');
+                                    btn.type = 'button';
+                                    btn.className = 'btn btn-sm btn-outline-info';
+                                    btn.textContent = domain;
+                                    btn.onclick = function() {
+                                        fromEmailInput.value = 'alerts@' + domain;
+                                    };
+                                    suggestionsList.appendChild(btn);
+                                });
+                            } else if (strategy === 'exact') {
+                                suggestionsDiv.style.display = 'none';
+                                fromEmailInput.value = defaultFromEmails[template] || '';
+                            } else {
+                                suggestionsDiv.style.display = 'none';
+                                fromEmailInput.value = '';
+                            }
+                        }
+                        
+                        // Update suggestions when template changes
+                        document.querySelector('select[name="template"]').addEventListener('change', function() {
+                            var strategy = document.querySelector('select[name="spoof_strategy"]').value;
+                            updateFromEmail(strategy);
+                        });
+                        
+                        function toggleSmtpFields(provider) {
+                            var hostDiv = document.getElementById('smtp_host_div');
+                            var portDiv = document.getElementById('smtp_port_div');
+                            var hostInput = document.getElementById('smtp_host');
+                            var portInput = document.getElementById('smtp_port');
+                            
+                            hostDiv.style.display = 'block';
+                            portDiv.style.display = 'block';
+                            
+                            if (provider === 'namecheap') {
+                                hostInput.value = 'mail.privateemail.com';
+                                portInput.value = '465';
+                            } else if (provider === 'custom') {
+                                hostInput.value = '';
+                                portInput.value = '587';
+                            } else if (provider === 'gmail') {
+                                hostInput.value = 'smtp.gmail.com';
+                                portInput.value = '587';
+                            } else if (provider === 'brevo') {
+                                hostInput.value = 'smtp-relay.brevo.com';
+                                portInput.value = '587';
+                            } else if (provider === 'smtp2go') {
+                                hostInput.value = 'mail.smtp2go.com';
+                                portInput.value = '587';
+                            } else if (provider === 'sendgrid') {
+                                hostInput.value = 'smtp.sendgrid.net';
+                                portInput.value = '587';
+                            }
+                        }
+                        </script>
+                        
+                        <button type="submit" class="btn btn-danger"><i class="fas fa-paper-plane"></i> Send Spoofed Email</button>
+                    </form>
+                    
+                    <div style="margin-top: 20px; padding: 15px; background: #111; border-radius: 5px;">
+                        <h5 style="color: #dc3545;"><i class="fas fa-exclamation-triangle"></i> Why Direct MX Gets Blocked:</h5>
+                        <p style="color: #aaa; font-size: 13px; margin: 0 0 15px;">
+                            Gmail, Microsoft, and other major providers use <strong>DMARC</strong> to verify senders. 
+                            Domains like chase.com, paypal.com have strict DMARC policies that reject unauthenticated emails.
+                        </p>
+                        
+                        <h5 style="color: #ffc107;"><i class="fas fa-shield-alt"></i> Spoofing Strategies:</h5>
+                        <ul style="color: #aaa; font-size: 13px; margin: 0 0 15px; padding-left: 20px;">
+                            <li><strong>Display Name Only:</strong> Shows "Chase Security &lt;your@email.com&gt;" - always works</li>
+                            <li><strong>Lookalike Domain:</strong> Uses chase-secure.com instead of chase.com - bypasses DMARC</li>
+                            <li><strong>Exact Domain:</strong> Uses chase.com - blocked by Gmail/Microsoft, works on weak servers</li>
+                        </ul>
+                        
+                        <h5 style="color: #0DB8DE;"><i class="fas fa-list"></i> Recommended SMTP Providers:</h5>
+                        <ul style="color: #aaa; font-size: 13px; margin: 0; padding-left: 20px;">
+                            <li><strong>Brevo:</strong> 300 emails/day free - <a href="https://brevo.com" target="_blank" style="color:#0DB8DE;">brevo.com</a></li>
+                            <li><strong>SMTP2GO:</strong> 1000 emails/month free - <a href="https://smtp2go.com" target="_blank" style="color:#0DB8DE;">smtp2go.com</a></li>
+                            <li><strong>SendGrid:</strong> 100 emails/day free - <a href="https://sendgrid.com" target="_blank" style="color:#0DB8DE;">sendgrid.com</a></li>
+                            <li><strong>Self-hosted:</strong> Install Postfix on a VPS for full control</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- URL Masking Tools -->
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="tool-card">
+                            <h3><i class="fas fa-mask"></i> URL Masking (Python)</h3>
+                            <p>Generate advanced masked URLs with multiple techniques</p>
+                            
+                            <form action="/admin/mask-url-python" method="POST">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                
+                                <div class="form-group">
+                                    <label>Original URL (Your Phishing Site)</label>
+                                    <input type="url" name="original_url" class="form-control" placeholder="http://localhost:5000/" value="http://localhost:5000/" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Domain to Mask As</label>
+                                    <input type="text" name="domain" class="form-control" placeholder="chase.com" value="chase.com" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Keyword</label>
+                                    <input type="text" name="keyword" class="form-control" placeholder="login" value="login" required>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-success"><i class="fas fa-magic"></i> Generate Masked URLs</button>
+                            </form>
+                            
+                            {% if masked_urls_python %}
+                            <div style="margin-top: 20px;">
+                                <h4 style="color: #28a745;"><i class="fas fa-check"></i> Generated URLs:</h4>
+                                {% for url in masked_urls_python %}
+                                <div class="url-output">{{ url }}</div>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="tool-card">
+                            <h3><i class="fas fa-terminal"></i> URL Masking (Shell)</h3>
+                            <p>Advanced bash-based URL masking with evasion techniques</p>
+                            
+                            <form action="/admin/mask-url-shell" method="POST">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                
+                                <div class="form-group">
+                                    <label>Original URL (Your Phishing Site)</label>
+                                    <input type="url" name="original_url" class="form-control" placeholder="http://localhost:5000/" value="http://localhost:5000/" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Domain to Mask As</label>
+                                    <input type="text" name="domain" class="form-control" placeholder="chase.com" value="chase.com" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Keyword</label>
+                                    <input type="text" name="keyword" class="form-control" placeholder="login" value="login" required>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-info"><i class="fas fa-terminal"></i> Generate with Shell</button>
+                            </form>
+                            
+                            {% if masked_urls_shell %}
+                            <div style="margin-top: 20px;">
+                                <h4 style="color: #17a2b8;"><i class="fas fa-check"></i> Generated URLs:</h4>
+                                {% for url in masked_urls_shell %}
+                                <div class="url-output" style="border-color: #17a2b8;">{{ url }}</div>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div class="tool-card" style="text-align: center;">
+                    <h3><i class="fas fa-link"></i> Quick Links</h3>
+                    <a href="/creds" class="btn btn-secondary" style="margin: 5px;"><i class="fas fa-home"></i> Dashboard</a>
+                    <a href="/mail" class="btn btn-primary" style="margin: 5px;"><i class="fas fa-envelope"></i> Basic Email</a>
+                    <a href="/report" class="btn btn-info" style="margin: 5px;"><i class="fas fa-file-alt"></i> Reports</a>
+                    <a href="/export/csv" class="btn btn-success" style="margin: 5px;"><i class="fas fa-download"></i> Export CSV</a>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+    <script src="/vendor/jquery-3.2.1.min.js"></script>
+    <script src="/vendor/bootstrap-4.1/popper.min.js"></script>
+    <script src="/vendor/bootstrap-4.1/bootstrap.min.js"></script>
+</body>
+</html>

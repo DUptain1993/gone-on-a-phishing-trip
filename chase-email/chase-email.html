@@ -1,0 +1,1331 @@
+Delivered-To: fkryphx@gmail.com
+Received: by 2002:a05:6674:148f:b0:6af:4a2d:4bb with SMTP id qd15csp109811pxc;
+        Wed, 28 Jan 2026 12:17:15 -0800 (PST)
+X-Forwarded-Encrypted: i=2; AJvYcCU/RrR+Xz5FcO9lJFiXgnrtPhPnrsb3ewskXuZweBh1MkvOXTptRuDOgvf6sK7CLeYvw+ykSxub@gmail.com
+X-Received: by 2002:ac8:57d0:0:b0:501:48b8:cc2f with SMTP id d75a77b69052e-5032fa02c5dmr92814411cf.60.1769631435450;
+        Wed, 28 Jan 2026 12:17:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1769631435; cv=none;
+        d=google.com; s=arc-20240605;
+        b=WiRFa0MC71G5W+L2i596fXcpsQHR2p3hMcwmZOVE75Rdq2zsGpNjA2GfyfGeZKd+It
+         faY4jy+HRGyhvGTA3De4fTRUyz1w1lpDT9biMvIOZHrkxW3I+0o3BZZMI8Vv5ybSXahQ
+         B943G1KZIK2CyyFwFizYUy9SHNR/PL7MnsYw078N2MCrS0PqoCQ/8H+djRsVCcclAFg/
+         6lz9K3MXRfeRvaEnaKMOR/Q5q3CUbbrIX9JIP7LZ+DMELUluUk7B5HkxYxDQFpyucwYW
+         jU48j7pEe43FCBElkudhjUQmDNRfJOVIytH9aeAFE3WCe1aADNi4QPMBATZQRxl/qNWr
+         H+HQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=retry-count:notification-id:content-transfer-encoding:mime-version
+         :subject:message-id:to:from:date:dkim-signature;
+        bh=ZbvNaTIsVLZ+ADq9CZSMzRvW5shTZ8Qp1s4eYJ/urUM=;
+        fh=Jybh9MRfF+YMtSRhP/fXZAXjgwDp9JQWxaaxm4hBgh0=;
+        b=gUv7R37WiYjb/mgglp3nkEasO+cJx+qKJlp6g5vTgDgl3WdVyWB6el7uQIyLrF/1+p
+         OybEtmF3KObZjPhhE21C+Dty84nXloI5K8Cmfp2JgH//cBNMW2ckS3Ms4qe/T7Z6AtN0
+         Sj9KuKJncLFBtvg7bmOYZco2Z2oMeEVZaGzrrtzOaDXYYx61KR7RPJVhP6/rpTZzLJqK
+         dOWVe9D2qUdf8XCrTskR7HCfxpTlvAvjBuYR5cXz28HwU+SHF2twvF1Rznv3+gN8W8Ud
+         yxgkbvjgwAXA3iZry1LdMvaU2O19FbHG4A7WwSCYWEmdS/xR6fWWG5kXCu/FxLNy6D0M
+         5Zxg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@chase.com header.s=d4815 header.b=CHb5XCDJ;
+       spf=fail (google.com: domain of no.reply.alerts.06@chase.com does not designate 74.6.133.42 as permitted sender) smtp.mailfrom=no.reply.alerts.06@chase.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=chase.com
+Return-Path: <no.reply.alerts.06@chase.com>
+Received: from sonic305-3.consmr.mail.bf2.yahoo.com (sonic305-3.consmr.mail.bf2.yahoo.com. [74.6.133.42])
+        by mx.google.com with ESMTPS id 6a1803df08f44-894d383689bsi36579176d6.582.2026.01.28.12.17.15
+        for <fkryphx@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 28 Jan 2026 12:17:15 -0800 (PST)
+Received-SPF: fail (google.com: domain of no.reply.alerts.06@chase.com does not designate 74.6.133.42 as permitted sender) client-ip=74.6.133.42;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@chase.com header.s=d4815 header.b=CHb5XCDJ;
+       spf=fail (google.com: domain of no.reply.alerts.06@chase.com does not designate 74.6.133.42 as permitted sender) smtp.mailfrom=no.reply.alerts.06@chase.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=chase.com
+X-Sonic-MF: no.reply.alerts.06@chase.com
+X-Sonic-ID: dafcb55f-158e-42da-bb14-87fdf7a92645
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic305.consmr.mail.bf2.yahoo.com with HTTP; Wed, 28 Jan 2026 20:17:15 +0000
+Received: from 127.0.0.1 by atlas-production.v2-mail-prod1-gq1.omega.yahoo.com pod-id atlas--production-gq1-7bd7b86f8f-9rm27.gq1.yahoo.com with HTTP; Wed, 28 Jan 2026 20:17:09 +0000
+Return-Path: <no.reply.alerts.06@chase.com>
+X-Originating-Ip: [146.143.72.27]
+Received-SPF: pass (domain of chase.com designates 146.143.72.27 as permitted sender)
+Authentication-Results: mta.yahoo.com; dkim=pass header.i=@chase.com header.s=d4815 arc_overridden_status=NOT_OVERRIDDEN; spf=pass smtp.mailfrom=chase.com arc_overridden_status=NOT_OVERRIDDEN; dmarc=pass(p=REJECT) header.from=chase.com arc_overridden_status=NOT_OVERRIDDEN;
+X-Apparently-To: cmtu1942@verizon.net; Wed, 28 Jan 2026 20:17:09 +0000
+X-YMailISG: pITzTfcWLDsq_wXOBQ2Dp5.YawxqpYw1ieBSTq41NelSseIg .qYF96cXi.TMKYsRsSItdhx5LkwG7j7knCvxC9FSttIRFn80oze5NpVh4h_v PaIamTldIoyr9Ex_ekC8ePXn4hihs7lxPkZo3ZJg28PUIAFZm9CRQgaY4GRD HuKvnVPCl4C.ayOShgvFEUdr2ToWH2nW.BnFH1pTNa6viKY8yWNV1YtH_JKv kyBCq839Ww6_SJ_bdw9c1S8AJslp6KxSFBq.tOwl4F3xdG4MhaAf2PoP4F6b HEWAd2SR2x56BY8vCCPg35RkaeebPm45BUm_ykafl86I0SiYbvZknymTiph9 zF2C..ePv.ZaL6KTEzi8HaF6ljvvAsRVvQDVtujfQJXbQOyCWcNoCt_iZ7aL KDb2dntE71xorYLHvj1fTQ1OrcG._uzxFSnb6.fgnD5YltbPRTbLG6g575bL 08ZmXNJrdM6J_YaBN_7_DFxPtajJuTXqpj9pqr8fBuIVFc0wMPETVApC8eyV vAGvJzPqTQMFa8akUDD5MpC6UygReJMWLzaKAB1uAC4L3BiST0WvF3IpG4rb 4EvIIBIuT0k.JgD02XxseOXRfDqAm_06Mb6XE4oh8QTS.uf2AartogkFL20n fS3tymBrpoThE1PKXCJtKgL9hn89q2YmuqDRPvH.1W6vOgpYOkOBX6ork5Jj K4JO98InIFw5FfVzZqnFP4xHZXG_0vz3zoNpESP9XWxgtQKMrwSjl7sxq.5p vV3HmiHgF_IWDMQ0unUGcS8wTeO2ZKfA6BkMcErZCZ9LIz9J3PdF3mf8cjsH p.T9_3EsbZPdtquLhMamFiMiASM_4vfz0x7AHqtZB7C5wyblqw6mbtH_3Wx. IUTiW8paxLDfeQ_UB0z_YGH14uoOk8dwcInUUMPDZ9FLgKd.Uy8psq7t48D9 ZjPQUAVjhi52fEnU4PxAiwgwv_58tsJcRY8gSRH2SApm3eaMyQ7MKDxgmU4K 1UbQ0CrzOrdx7DXkwT_XVxmDezMb0tZ9lXkvKMF5sFdWSiM_J1MBBIfnZ20C ZpVzsV2xf9NuGm5RMHq9.wCO5W9MpJsBV9_eVxzx6EQ9f8GgbjzUqUeSpMpI oC4tCD8LvKNLYUUIQkRlqI8svlT0jxa4x8k66Awk8iDD55a5AV1ESX5zFMp7 W2qseyd3G9_ddC9tjnd3N65MzdC3VOilYzUMlotX4_78M6saf2K1.BStBAY-
+Received: from 146.143.72.27 (EHLO vsin80p3239.jpmchase.com) by 10.248.198.111 with SMTPs (version=TLS1_2 cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256); Wed, 28 Jan 2026 20:17:09 +0000
+Received: from pps.filterd (vsin80p3239.dmz.us.jpmchase.net [127.0.0.1]) by vsin80p3239.jpmchase.com (8.18.1.2/8.18.1.2) with ESMTP id 60SJv9iT031855 for <CMTU1942@VERIZON.NET>; Wed, 28 Jan 2026 20:17:06 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=chase.com; h=content-transfer-encoding : content-type : date : from : message-id : mime-version : subject : to; s=d4815; bh=ZbvNaTIsVLZ+ADq9CZSMzRvW5shTZ8Qp1s4eYJ/urUM=; b=CHb5XCDJig2OQP64gBkQ25O6r0GeVFEpDaF/LTR9JiTA4ro3Tb4Fd+/RzfEP0vNQ/7wL 7SldcCHLCc+0JVxQO2mvKrl0McExvreOFxvfOpQYLhSGFmDYC7+kGElYmKP2IwcpuZ4o OzOr3qOTSDETcxONmfWdE2DRK4n41WeRSpjoro9xqhdJfapQUD3S0LOFvax3s0wwSUh9 0jrERd7Q774ivqZLXt7khhUJssyWMvkgY69i1JfWqWwmDkoI9OlAFsYdlXDjInBvIR9v RYIme2Vg2dELiB4yAI4rfIvff8g11uLnP2tBytCWs8e6mE3/BtkCZdLgmDhPm260eG80 Og==
+Received: from vsin53p7503.nanw.jpmchase.net ([169.72.103.155]) by vsin80p3239.dmz.us.jpmchase.net (PPS) with ESMTPS id 4bw9vr1v7g-1 (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT) for <CMTU1942@VERIZON.NET>; Wed, 28 Jan 2026 20:17:06 +0000
+Received: from iaasn00692068.nane.jpmchase.net (iaasn00692068.nane.jpmchase.net [169.101.122.220])
+       by vsin53p7503.nanw.jpmchase.net
+  with ESMTP id 60SKH5qI3434522
+       for <CMTU1942@VERIZON.NET>; Wed, 28 Jan 2026 20:17:05 GMT
+Date: Wed, 28 Jan 2026 20:17:05 +0000 (UTC)
+From: Chase <no.reply.alerts@chase.com>
+To: CMTU1942@verizon.net
+Message-ID: <1057852705.2989759.1769631425324.JavaMail.webuser@iaasn00692068>
+Subject: Chase security alert: You signed in with a new device
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+NOTIFICATION-ID: NOTIFICATION-81712_vader-alerts-processor_CCB_DIGITAL_CIA_81712_4cb8aaa4-3433-4e0e-8ccb-5292476d789f-4582-861d7825-e9cd-3069-86ed-c4c82c73d700
+RETRY-COUNT: 0
+X-Yahoo-Forwarded: From cmtu1942@verizon.net To fkryphx@gmail.com
+Content-Length: 56874
+
+<html xmlns=3D"http://www.w3.org/1999/xhtml" lang=3D"en">
+  <head>
+    <meta http-equiv=3D"content-type" content=3D"text/html; charset=3DUTF-8=
+" />
+
+    <link
+      rel=3D"stylesheet"
+      href=3D"/etc.clientlibs/foundation/clientlibs/main.min.css"
+      type=3D"text/css"
+    />
+    <script src=3D"/etc.clientlibs/clientlibs/granite/jquery.min.js"></scri=
+pt>
+    <script src=3D"/etc.clientlibs/clientlibs/granite/utils.min.js"></scrip=
+t>
+    <script src=3D"/etc.clientlibs/clientlibs/granite/jquery/granite.min.js=
+"></script>
+    <script src=3D"/etc.clientlibs/foundation/clientlibs/jquery.min.js"></s=
+cript>
+    <script src=3D"/etc.clientlibs/foundation/clientlibs/shared.min.js"></s=
+cript>
+    <script src=3D"/etc.clientlibs/foundation/clientlibs/main.min.js"></scr=
+ipt>
+
+    <link
+      rel=3D"stylesheet"
+      href=3D"/apps/marcom-foundation/clientlibs/bootstrap/3.3.2.min.css"
+      type=3D"text/css"
+    />
+    <script src=3D"/apps/marcom-foundation/clientlibs/bootstrap/3.3.2.min.j=
+s"></script>
+
+    <link
+      rel=3D"stylesheet"
+      href=3D"/apps/site-services/clientlibs-touch-ui/action-bar.min.css"
+      type=3D"text/css"
+    />
+    <link
+      rel=3D"stylesheet"
+      href=3D"/apps/marcom-foundation/clientlibs-touch/action-bar.min.css"
+      type=3D"text/css"
+    />
+    <script src=3D"/etc/clientlibs/fd/af/guideTouchAuthoringEditLayer/javas=
+cript/afAssetLibrary.min.js"></script>
+    <script src=3D"/etc/clientlibs/fd/af/guideTouchAuthoringEditLayer/javas=
+cript/adAssetLibrary.min.js"></script>
+    <script src=3D"/apps/site-services/clientlibs-touch-ui/action-bar.min.j=
+s"></script>
+    <script src=3D"/apps/marcom-foundation/clientlibs-touch/action-bar.min.=
+js"></script>
+
+    <title>New device security alert</title>
+  </head>
+  <body
+    class=3D"xf-web-container"
+    style=3D"
+      padding: 0px;
+      margin: 0px;
+      background-color: #d7dbe0;
+      margin-top: 10px;
+    "
+  >
+    <div>
+      <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF=
+-8" />
+      <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scal=
+e=3D1.0" />
+      <title></title>
+      <style type=3D"text/css">
+        * {
+          line-height: normal !important;
+        }
+
+        strong {
+          font-weight: bold !important;
+        }
+
+        em {
+          font-style: italic !important;
+        }
+
+        body {
+          background-color: #d7dbe0 !important;
+          -webkit-text-size-adjust: none !important;
+        }
+
+        .ExternalClass * {
+          line-height: 112%;
+        }
+
+        .ExternalClass p,
+        .ExternalClass span,
+        .ExternalClass font,
+        .ExternalClass td {
+          line-height: 112%;
+        }
+
+        td {
+          -webkit-text-size-adjust: none;
+        }
+
+        a[href^=3D"tel"] {
+          color: inherit;
+          text-decoration: none;
+        }
+
+        .applelinksgray2 a {
+          color: #414042 !important;
+          text-decoration: none;
+        }
+
+        .applelinksgray a {
+          color: #717171 !important;
+          text-decoration: none;
+        }
+
+        .applelinksblack a {
+          color: #000001 !important;
+          text-decoration: none;
+        }
+
+        .applelinkswhite a {
+          color: #fffffe !important;
+          text-decoration: none;
+        }
+
+        .wordBreak {
+          overflow-wrap: break-word;
+          word-wrap: break-word;
+          word-break: break-all;
+          word-break: break-word;
+        }
+
+        h1 {
+          font-size: 30px !important;
+          font-family: Arial, Helvetica, sans-serif !important;
+          font-weight: bold !important;
+        }
+
+        h2 {
+          font-size: 24px !important;
+          font-family: Arial, Helvetica, sans-serif !important;
+          font-weight: bold !important;
+        }
+
+        h3 {
+          font-size: 18px !important;
+          font-family: Arial, Helvetica, sans-serif !important;
+          font-weight: bold !important;
+        }
+
+        @media screen and (max-width: 800px) {
+          .fullWidth {
+            width: 100% !important;
+            min-width: 100% !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            padding: 0px !important;
+            text-align: center !important;
+          }
+
+          .hero {
+            width: 100% !important;
+            height: auto !important;
+          }
+
+          .moPad {
+            padding-right: 20px !important;
+            padding-left: 20px !important;
+          }
+
+          .zeroPad {
+            padding-right: 0px !important;
+            padding-left: 0px !important;
+          }
+
+          .font14 {
+            font-size: 14px !important;
+          }
+
+          .font24 {
+            font-size: 24px !important;
+          }
+        }
+
+        @media print and (max-width: 800px) {
+          .fullWidth {
+            width: 100% !important;
+            min-width: 100% !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            padding: 0px !important;
+            text-align: center !important;
+          }
+
+          .hero {
+            width: 100% !important;
+            height: auto !important;
+          }
+
+          .moPad {
+            padding-right: 20px !important;
+            padding-left: 20px !important;
+          }
+
+          .zeroPad {
+            padding-right: 0px !important;
+            padding-left: 0px !important;
+          }
+
+          .font14 {
+            font-size: 14px !important;
+          }
+
+          .font24 {
+            font-size: 24px !important;
+          }
+        }
+
+        .anchor-text-color a {
+          color: #0060f0;
+        }
+      </style>
+
+
+
+      <table>
+        <tbody>
+          <tr>
+            <td align=3D"left" style=3D"vertical-align: top">
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <table
+        role=3D"presentation"
+        align=3D"center"
+        width=3D"100%"
+        border=3D"0"
+        cellspacing=3D"0"
+        cellpadding=3D"0"
+        style=3D"min-width: 800px; background-color: #d7dbe0"
+        class=3D"fullWidth"
+      >
+        <tbody>
+          <tr>
+            <td
+              align=3D"center"
+              style=3D"
+                vertical-align: top;
+                padding: 0px 0px 20px 0px;
+                min-width: 800px;
+                background-color: #d7dbe0;
+              "
+              class=3D"fullWidth"
+            >
+              <table
+                role=3D"presentation"
+                align=3D"center"
+                width=3D"800"
+                cellpadding=3D"0"
+                cellspacing=3D"0"
+                border=3D"0"
+                class=3D"fullWidth"
+                style=3D"background-color: #ffffff"
+              >
+                <!-- Start of Content -->
+                <tbody>
+                  <tr>
+                    <td
+                      align=3D"left"
+                      style=3D"vertical-align: top; background-color: #ffff=
+ff"
+                    >
+                      <table
+                        role=3D"presentation"
+                        width=3D"100%"
+                        cellpadding=3D"0"
+                        cellspacing=3D"0"
+                        border=3D"0"
+                      >
+                        <!-- Start All Content in Blue Background Section -=
+->
+
+                        <tbody>
+                          <tr>
+                            <td
+                              align=3D"center"
+                              style=3D"
+                                vertical-align: top;
+                                padding: 23px 0px 0px;
+                                background-color: #005eb8;
+                              "
+                            >
+                              <table
+                                role=3D"presentation"
+                                cellpadding=3D"0"
+                                cellspacing=3D"0"
+                                border=3D"0"
+                              >
+                                <tbody>
+                                  <tr>
+                                    <td
+                                      align=3D"right"
+                                      style=3D"
+                                        vertical-align: bottom;
+                                        padding: 0px 0px;
+                                        width: 12px;
+                                      "
+                                    >
+                                      <img
+                                        src=3D"https://www.chase.com/conten=
+t/dam/email/images/blue-left.jpg"
+                                        width=3D"12"
+                                        height=3D"226"
+                                        border=3D"0"
+                                        style=3D"display: block"
+                                        alt=3D""
+                                      />
+                                    </td>
+                                    <td
+                                      align=3D"center"
+                                      style=3D"
+                                        vertical-align: top;
+                                        padding: 0px 0px 0px;
+                                        width: 616px;
+                                        background-color: #ffffff;
+                                      "
+                                    >
+                                      <table
+                                        role=3D"presentation"
+                                        width=3D"100%"
+                                        cellpadding=3D"0"
+                                        cellspacing=3D"0"
+                                        border=3D"0"
+                                      >
+                                        <tbody>
+                                          <tr>
+                                            <td
+                                              align=3D"left"
+                                              style=3D"
+                                                vertical-align: top;
+                                                padding: 0px 0px;
+                                                background-color: #ffffff;
+                                              "
+                                            >
+                                              <table
+                                                role=3D"presentation"
+                                                width=3D"100%"
+                                                cellpadding=3D"0"
+                                                cellspacing=3D"0"
+                                                border=3D"0"
+                                              >
+                                                <!-- Start Preheader Text -=
+->
+
+                                                <!-- End Preheader Text -->
+                                                <!-- Start Chase Logo -->
+                                                <tbody>
+                                                  <tr>
+                                                    <td
+                                                      align=3D"left"
+                                                      style=3D"
+                                                        vertical-align: top=
+;
+                                                        padding: 0px 0px;
+                                                      "
+                                                    >
+                                                      <table
+                                                        role=3D"presentatio=
+n"
+                                                        width=3D"100%"
+                                                        cellpadding=3D"0"
+                                                        cellspacing=3D"0"
+                                                        border=3D"0"
+                                                      >
+                                                        <tbody>
+                                                          <tr>
+                                                            <td
+                                                              align=3D"left=
+"
+                                                              style=3D"
+                                                                vertical-al=
+ign: bottom;
+                                                                width: 144p=
+x;
+                                                              "
+                                                            >
+                                                              <img
+                                                                src=3D"http=
+s://www.chase.com/content/dam/email/images/chase-logo-h-rgb.jpg"
+                                                                width=3D"14=
+4"
+                                                                height=3D"7=
+6"
+                                                                border=3D"0=
+"
+                                                                style=3D"
+                                                                  display: =
+block;
+                                                                "
+                                                              />
+                                                            </td>
+                                                            <td
+                                                              align=3D"left=
+"
+                                                              style=3D"
+                                                                vertical-al=
+ign: bottom;
+                                                                width: 472p=
+x;
+                                                              "
+                                                            >
+                                                              <img
+                                                                src=3D"http=
+s://www.chase.com/content/dam/email/images/whiteph.jpg"
+                                                                border=3D"0=
+"
+                                                                style=3D"
+                                                                  display: =
+block;
+                                                                "
+                                                                width=3D"47=
+2"
+                                                                height=3D"7=
+6"
+                                                                alt=3D""
+                                                                class=3D"fu=
+llWidth"
+                                                              />
+                                                            </td>
+                                                          </tr>
+                                                        </tbody>
+                                                      </table>
+                                                    </td>
+                                                  </tr>
+                                                  <!-- End Chase Logo -->
+
+                                                  <!-- Category pill backgr=
+ound color to change based on creative. Use following hex codes for relevan=
+t color: Gray =3D background-color: #D7DBE0; color: #414042; | Green =3D ba=
+ckground-color: #c1e77b; color: #414042; | Yellow =3D background-color: #ff=
+b81; color: #414042; | Red =3D background-color: #B80009; color: #FFFFFF; -=
+->
+
+                                                  <tr>
+                                                    <td
+                                                      align=3D"left"
+                                                      style=3D"
+                                                        vertical-align: top=
+;
+                                                        padding: 20px 28px =
+0px;
+                                                      "
+                                                      class=3D"moPad"
+                                                    >
+                                                      <table
+                                                        role=3D"presentatio=
+n"
+                                                        align=3D"left"
+                                                        cellpadding=3D"0"
+                                                        cellspacing=3D"0"
+                                                        border=3D"0"
+                                                      >
+                                                        <tbody>
+                                                          <tr>
+                                                            <td
+                                                              align=3D"left=
+"
+                                                              style=3D"
+                                                                vertical-al=
+ign: top;
+                                                              "
+                                                            >
+                                                              <table
+                                                                role=3D"pre=
+sentation"
+                                                                width=3D"10=
+0%"
+                                                                cellpadding=
+=3D"0"
+                                                                cellspacing=
+=3D"0"
+                                                                border=3D"0=
+"
+                                                              >
+                                                                <tbody>
+                                                                  <tr>
+                                                                    <td
+                                                                      align=
+=3D"left"
+                                                                      style=
+=3D"
+                                                                        ver=
+tical-align: top;
+                                                                        pad=
+ding: 5px
+                                                                          1=
+0px;
+                                                                        fon=
+t-family: Arial,
+                                                                          H=
+elvetica,
+                                                                          s=
+ans-serif;
+                                                                        fon=
+t-size: 12px;
+                                                                        fon=
+t-weight: bold;
+                                                                        col=
+or: #000000;
+                                                                        bac=
+kground-color: #d7dbe0;
+                                                                        bor=
+der-radius: 20px;
+                                                                        -mo=
+z-border-radius: 20px;
+                                                                        -we=
+bkit-border-radius: 20px;
+                                                                        whi=
+te-space: nowrap;
+                                                                      "
+                                                                      class=
+=3D"font14"
+                                                                    >
+                                                                      Secur=
+ity
+                                                                      alert=
+<br />
+                                                                    </td>
+                                                                  </tr>
+                                                                </tbody>
+                                                              </table>
+                                                            </td>
+                                                          </tr>
+                                                        </tbody>
+                                                      </table>
+                                                    </td>
+                                                  </tr>
+                                                  <!-- End category pill --=
+>
+                                                  <!-- Start Headline -->
+                                                  <tr>
+                                                    <td
+                                                      align=3D"left"
+                                                      style=3D"
+                                                        vertical-align: top=
+;
+                                                        background-color: #=
+ffffff;
+                                                      "
+                                                    >
+                                                      <table
+                                                        role=3D"presentatio=
+n"
+                                                        width=3D"100%"
+                                                        cellpadding=3D"0"
+                                                        cellspacing=3D"0"
+                                                        border=3D"0"
+                                                      >
+                                                        <tbody>
+                                                          <tr>
+                                                            <td
+                                                              align=3D"left=
+"
+                                                              style=3D"
+                                                                vertical-al=
+ign: top;
+                                                                padding: 20=
+px
+                                                                  30px 28px=
+;
+                                                              "
+                                                              class=3D"moPa=
+d"
+                                                            >
+                                                              <table
+                                                                role=3D"pre=
+sentation"
+                                                                width=3D"10=
+0%"
+                                                                cellpadding=
+=3D"0"
+                                                                cellspacing=
+=3D"0"
+                                                                border=3D"0=
+"
+                                                              >
+                                                                <tbody>
+                                                                  <tr>
+                                                                    <td
+                                                                      align=
+=3D"left"
+                                                                      style=
+=3D"
+                                                                        ver=
+tical-align: top;
+                                                                      "
+                                                                    >
+                                                                      <!--[=
+if mso]></td>
+                                                                           =
+                     <td><![endif]-->
+
+                                                                      <tabl=
+e
+                                                                        rol=
+e=3D"presentation"
+                                                                        wid=
+th=3D"460"
+                                                                        ali=
+gn=3D"left"
+                                                                        cel=
+lpadding=3D"0"
+                                                                        cel=
+lspacing=3D"0"
+                                                                        bor=
+der=3D"0"
+                                                                        cla=
+ss=3D"fullWidth"
+                                                                      >
+                                                                        <tb=
+ody>
+                                                                          <=
+tr>
+                                                                           =
+ <td
+                                                                           =
+   align=3D"left"
+                                                                           =
+   style=3D"
+                                                                           =
+     vertical-align: top;
+                                                                           =
+   "
+                                                                           =
+ >
+                                                                           =
+   <table
+                                                                           =
+     role=3D"presentation"
+                                                                           =
+     align=3D"left"
+                                                                           =
+     cellpadding=3D"0"
+                                                                           =
+     cellspacing=3D"0"
+                                                                           =
+     border=3D"0"
+                                                                           =
+     style=3D"
+                                                                           =
+       vertical-align: top;
+                                                                           =
+     "
+                                                                           =
+   >
+                                                                           =
+     <tbody>
+                                                                           =
+       <tr>
+                                                                           =
+         <td
+                                                                           =
+           align=3D"left"
+                                                                           =
+           style=3D"
+                                                                           =
+             vertical-align: top;
+                                                                           =
+             padding: 0px
+                                                                           =
+               0px
+                                                                           =
+               0px
+                                                                           =
+               0px;
+                                                                           =
+           "
+                                                                           =
+           class=3D"zeroPad"
+                                                                           =
+         >
+                                                                           =
+           <h1
+                                                                           =
+             style=3D"
+                                                                           =
+               color: #414042;
+                                                                           =
+               margin: 0px
+                                                                           =
+                 0px
+                                                                           =
+                 0px;
+                                                                           =
+             "
+                                                                           =
+           >
+                                                                           =
+             You
+                                                                           =
+             signed
+                                                                           =
+             in
+                                                                           =
+             with
+                                                                           =
+             a
+                                                                           =
+             new
+                                                                           =
+             device<br />
+                                                                           =
+           </h1>
+                                                                           =
+         </td>
+                                                                           =
+       </tr>
+                                                                           =
+     </tbody>
+                                                                           =
+   </table>
+                                                                           =
+ </td>
+                                                                          <=
+/tr>
+                                                                        </t=
+body>
+                                                                      </tab=
+le>
+                                                                    </td>
+                                                                  </tr>
+                                                                </tbody>
+                                                              </table>
+                                                            </td>
+                                                          </tr>
+                                                        </tbody>
+                                                      </table>
+                                                    </td>
+                                                  </tr>
+                                                  <!-- End Headline -->
+                                                  <!-- Start Card / Headlin=
+e -->
+
+                                                  <!-- End Card / Headline =
+-->
+                                                </tbody>
+                                              </table>
+                                            </td>
+                                          </tr>
+                                        </tbody>
+                                      </table>
+                                    </td>
+                                    <td
+                                      align=3D"left"
+                                      style=3D"
+                                        vertical-align: bottom;
+                                        padding: 0px 0px;
+                                        width: 12px;
+                                      "
+                                    >
+                                      <img
+                                        src=3D"https://www.chase.com/conten=
+t/dam/email/images/blue-right.jpg"
+                                        width=3D"12"
+                                        height=3D"226"
+                                        border=3D"0"
+                                        style=3D"display: block"
+                                        alt=3D""
+                                      />
+                                    </td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </td>
+                          </tr>
+                          <!-- End All Content in Blue Background Section -=
+->
+                          <tr>
+                            <td
+                              align=3D"center"
+                              style=3D"
+                                vertical-align: top;
+                                padding: 0px 0px 0px;
+                                background-color: #ffffff;
+                              "
+                            >
+                              <table
+                                role=3D"presentation"
+                                cellpadding=3D"0"
+                                cellspacing=3D"0"
+                                border=3D"0"
+                              >
+                                <tbody>
+                                  <tr>
+                                    <td
+                                      align=3D"right"
+                                      style=3D"
+                                        vertical-align: top;
+                                        padding: 0px 0px;
+                                        width: 12px;
+                                      "
+                                    >
+                                      <img
+                                        src=3D"https://www.chase.com/conten=
+t/dam/email/images/white-left.jpg"
+                                        width=3D"12"
+                                        height=3D"77"
+                                        border=3D"0"
+                                        style=3D"display: block"
+                                        alt=3D""
+                                      />
+                                    </td>
+                                    <td
+                                      align=3D"center"
+                                      style=3D"
+                                        vertical-align: top;
+                                        padding: 0px 0px 0px;
+                                        width: 616px;
+                                      "
+                                    >
+                                      <table
+                                        role=3D"presentation"
+                                        width=3D"100%"
+                                        cellpadding=3D"0"
+                                        cellspacing=3D"0"
+                                        border=3D"0"
+                                      >
+                                        <!-- Start Body Copy 1 -->
+                                        <tbody>
+                                          <tr>
+                                            <td
+                                              align=3D"left"
+                                              style=3D"
+                                                vertical-align: top;
+                                                padding: 0px 30px 30px 30px=
+;
+                                                font-family: Arial, Helveti=
+ca,
+                                                  sans-serif;
+                                                font-size: 16px;
+                                                color: #414042;
+                                              "
+                                              class=3D"moPad payment-due-so=
+on-details"
+                                            >
+                                              You successfully validated yo=
+ur
+                                              device and signed in.<br />
+                                              &nbsp;<br />
+                                              Here are the details:<br />
+                                              &nbsp;<br />
+                                              <b>Device:</b
+                                              >&nbsp;Windows 10 - Chrome<br=
+ />
+                                              &nbsp;<br />
+                                              <b>When:</b>&nbsp;Jan 28, 202=
+6 at 03:17 PM ET<br />
+                                              &nbsp;<br />
+                                              <b
+                                                >Possible reasons you=E2=80=
+=99re getting
+                                                this alert:</b
+                                              ><br />
+                                              <ul>
+                                                <li>
+                                                  You signed in from a new
+                                                  computer, phone or browse=
+r.
+                                                </li>
+                                                <li>
+                                                  You cleared your cookies.
+                                                </li>
+                                                <li>
+                                                  You updated your current
+                                                  browser.
+                                                </li>
+                                              </ul>
+                                              If this was you, you=E2=80=99=
+re all
+                                              set.<br />
+                                              &nbsp;<br />
+                                              If it wasn=E2=80=99t, call th=
+e number on
+                                              the back of your card,
+                                              visit&nbsp;<a
+                                                href=3D"https://www.chase.c=
+om/digital/customer-service?jp_cmp=3Drb/tap/off/na/prt"
+                                                >chase.com/customerservice<=
+/a
+                                              >&nbsp;or use the app to mana=
+ge
+                                              your devices in the Security
+                                              Center.<br />
+                                            </td>
+                                          </tr>
+                                          <!-- End Body Copy 1 -->
+                                          <!-- Start Closing/Signature -->
+
+                                          <!-- End Closing/Signature -->
+
+                                          <!-- Start Call to Actions: Use t=
+his module if 2 CTA's are required for creative. If only 1 CTA is needed, d=
+elete the 2nd CTA -->
+
+                                          <tr>
+                                            <td
+                                              align=3D"left"
+                                              style=3D"vertical-align: top"
+                                            >
+                                              <table
+                                                role=3D"presentation"
+                                                width=3D"100%"
+                                                align=3D"left"
+                                                cellpadding=3D"0"
+                                                cellspacing=3D"0"
+                                                border=3D"0"
+                                              >
+                                                <tbody>
+                                                  <tr>
+                                                    <td
+                                                      align=3D"left"
+                                                      style=3D"
+                                                        vertical-align: top=
+;
+                                                      "
+                                                    >
+                                                      <table
+                                                        role=3D"presentatio=
+n"
+                                                        width=3D"200"
+                                                        align=3D"left"
+                                                        cellpadding=3D"0"
+                                                        cellspacing=3D"0"
+                                                        border=3D"0"
+                                                        class=3D"fullWidth"
+                                                      >
+                                                        <tbody>
+                                                          <tr>
+                                                            <td
+                                                              align=3D"left=
+"
+                                                              style=3D"
+                                                                padding: 0p=
+x;
+                                                                vertical-al=
+ign: top;
+                                                                padding: 0p=
+x 0px
+                                                                  30px 30px=
+;
+                                                              "
+                                                              class=3D"moPa=
+d"
+                                                            >
+                                                              <table
+                                                                role=3D"pre=
+sentation"
+                                                                align=3D"le=
+ft"
+                                                                cellpadding=
+=3D"0"
+                                                                cellspacing=
+=3D"0"
+                                                                border=3D"0=
+"
+                                                                style=3D"
+                                                                  vertical-=
+align: top;
+                                                                "
+                                                              >
+                                                                <tbody>
+                                                                  <tr>
+                                                                    <td
+                                                                      role=
+=3D"button"
+                                                                      align=
+=3D"center"
+                                                                      style=
+=3D"
+                                                                        bac=
+kground-color: #0060f0;
+                                                                        col=
+or: #fffffe;
+                                                                        fon=
+t-size: 16px;
+                                                                        fon=
+t-family: Arial,
+                                                                          H=
+elvetica,
+                                                                          s=
+ans-serif;
+                                                                        pad=
+ding: 10px
+                                                                          0=
+px;
+                                                                        bor=
+der: 1px
+                                                                          s=
+olid
+                                                                          #=
+0060f0;
+                                                                        ver=
+tical-align: top;
+                                                                        bor=
+der-radius: 4px;
+                                                                        -mo=
+z-border-radius: 4px;
+                                                                        -we=
+bkit-border-radius: 4px;
+                                                                        wid=
+th: 168px;
+                                                                      "
+                                                                    >
+                                                                      <a
+                                                                        hre=
+f=3D"https://secure.chase.com/web/auth/nav?navKey=3DrequestEnrolledDevices"
+                                                                        rel=
+=3D"noopener noreferrer"
+                                                                        tar=
+get=3D"_blank"
+                                                                        sty=
+le=3D"
+                                                                          c=
+olor: #fffffe;
+                                                                          t=
+ext-decoration: none;
+                                                                        "
+                                                                        >Ma=
+nage
+                                                                        my
+                                                                        dev=
+ices</a
+                                                                      >
+                                                                    </td>
+                                                                  </tr>
+                                                                </tbody>
+                                                              </table>
+                                                            </td>
+                                                          </tr>
+                                                        </tbody>
+                                                      </table>
+                                                      <!--[if mso]></td>
+                                                                        <td=
+><![endif]-->
+                                                    </td>
+                                                  </tr>
+                                                </tbody>
+                                              </table>
+                                            </td>
+                                          </tr>
+                                          <!-- End - CTA MODULE -->
+                                          <!-- Start Body Copy 3 -->
+
+                                          <!-- End Body Copy 3 -->
+
+                                          <!-- Start English Footnote -->
+                                          <tr>
+                                            <td
+                                              align=3D"left"
+                                              style=3D"
+                                                vertical-align: top;
+                                                padding: 0px 30px 20px;
+                                                font-family: Arial, Helveti=
+ca,
+                                                  sans-serif;
+                                                font-size: 12px;
+                                                color: #717171;
+                                              "
+                                              class=3D"moPad font14"
+                                            >
+                                              Securely access your accounts=
+ in
+                                              the&nbsp;<a
+                                                href=3D"https://www.chase.c=
+om/digital/mobile-banking"
+                                                title=3D"Follow link"
+                                                >Chase Mobile=C2=AE</a
+                                              >&nbsp;app or at&nbsp;<a
+                                                href=3D"https://secure.chas=
+e.com/web/auth/nav?navKey=3DrequestDashboard"
+                                                title=3D"Follow link"
+                                                >chase.com</a
+                                              >.<br />
+                                            </td>
+                                          </tr>
+                                          <!-- End Footnote -->
+                                          <!-- Disclosure -->
+                                          <tr>
+                                            <td
+                                              align=3D"left"
+                                              style=3D"
+                                                vertical-align: top;
+                                                padding: 0px 0px;
+                                                background-color: #f6f6f6;
+                                              "
+                                            >
+                                              <table
+                                                role=3D"presentation"
+                                                width=3D"100%"
+                                                cellpadding=3D"0"
+                                                cellspacing=3D"0"
+                                                border=3D"0"
+                                              >
+                                                <tbody>
+                                                  <tr>
+                                                    <td
+                                                      align=3D"left"
+                                                      style=3D"
+                                                        vertical-align: top=
+;
+                                                        padding: 20px 30px =
+60px;
+                                                        font-family: Arial,
+                                                          Helvetica, sans-s=
+erif;
+                                                        font-size: 12px;
+                                                        color: #717171;
+                                                      "
+                                                      class=3D"moPad font14=
+"
+                                                    >
+                                                      <b>ABOUT THIS MESSAGE=
+</b
+                                                      ><br />
+                                                      <br />
+                                                      Chase Mobile=C2=AE ap=
+p is
+                                                      available for select
+                                                      mobile devices. Messa=
+ge
+                                                      and data rates may
+                                                      apply.<br />
+                                                      <br />
+                                                      This service email gi=
+ves
+                                                      you updates and
+                                                      information about you=
+r
+                                                      Chase relationship.<b=
+r />
+                                                      <br />
+                                                      Chase cannot guarante=
+e the
+                                                      delivery of alerts an=
+d
+                                                      notifications. Wirele=
+ss or
+                                                      internet service prov=
+ider
+                                                      outages or other
+                                                      circumstances could d=
+elay
+                                                      them. You can always =
+check
+                                                      chase.com or the Chas=
+e
+                                                      Mobile app for the st=
+atus
+                                                      of your accounts incl=
+uding
+                                                      your latest account
+                                                      balances and transact=
+ion
+                                                      details.<br />
+                                                      <br />
+                                                      To protect your perso=
+nal
+                                                      information, please d=
+on't
+                                                      reply to this message=
+.
+                                                      Chase won't ask for
+                                                      confidential informat=
+ion
+                                                      in an email.<br />
+                                                      <br />
+                                                      If you have concerns =
+about
+                                                      the authenticity of t=
+his
+                                                      message or have quest=
+ions
+                                                      about your account
+                                                      visit&nbsp;<a
+                                                        href=3D"https://www=
+.chase.com/digital/customer-service"
+                                                        title=3D"Follow lin=
+k"
+                                                        >chase.com/Customer=
+Service</a
+                                                      >&nbsp;for ways to co=
+ntact
+                                                      us.<br />
+                                                      <br />
+                                                      Your privacy is impor=
+tant
+                                                      to us. See our
+                                                      online&nbsp;<a
+                                                        href=3D"https://www=
+.chase.com/digital/resources/privacy-security"
+                                                        title=3D"Follow lin=
+k"
+                                                        >Security Center</a
+                                                      >&nbsp;to learn how t=
+o
+                                                      protect your
+                                                      information.<br />
+                                                      <br />
+                                                      =C2=A9 2026 JPMorgan =
+Chase
+                                                      &amp; Co.<br />
+                                                    </td>
+                                                  </tr>
+                                                </tbody>
+                                              </table>
+                                            </td>
+                                          </tr>
+                                          <!-- End Disclosure -->
+                                        </tbody>
+                                      </table>
+                                    </td>
+                                    <td
+                                      align=3D"left"
+                                      style=3D"
+                                        vertical-align: top;
+                                        padding: 0px 0px;
+                                        width: 12px;
+                                      "
+                                    >
+                                      <img
+                                        src=3D"https://www.chase.com/conten=
+t/dam/email/images/white-right.jpg"
+                                        width=3D"12"
+                                        height=3D"77"
+                                        border=3D"0"
+                                        style=3D"display: block"
+                                        alt=3D""
+                                      />
+                                    </td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </td>
+                  </tr>
+                  <!--End of Content -->
+                </tbody>
+              </table>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </body>
+</html>
